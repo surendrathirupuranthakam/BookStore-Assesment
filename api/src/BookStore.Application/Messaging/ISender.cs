@@ -1,4 +1,4 @@
-namespace BookStore.Application.Mediator;
+namespace BookStore.Application.Messaging;
 
 public interface ISender
 {

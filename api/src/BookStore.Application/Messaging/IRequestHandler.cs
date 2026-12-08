@@ -1,4 +1,4 @@
-namespace BookStore.Application.Mediator;
+namespace BookStore.Application.Messaging;
 
 public interface IRequestHandler<in TRequest, TResponse>
     where TRequest : IRequest<TResponse>

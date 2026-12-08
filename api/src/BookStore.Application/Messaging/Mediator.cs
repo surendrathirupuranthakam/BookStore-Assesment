@@ -1,7 +1,7 @@
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BookStore.Application.Mediator;
+namespace BookStore.Application.Messaging;
 
 /// <summary>
 /// Finds the one handler registered for the request's type and wraps it in the

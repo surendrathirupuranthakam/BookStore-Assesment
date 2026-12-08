@@ -1,5 +1,5 @@
 using System.Diagnostics;
-using BookStore.Application.Mediator;
+using BookStore.Application.Messaging;
 using Microsoft.Extensions.Logging;
 
 namespace BookStore.Application.Middleware;
@@ -11,17 +11,18 @@ public sealed class LoggingMiddleware<TRequest, TResponse>(ILogger<LoggingMiddle
     public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
     {
         var stopwatch = Stopwatch.StartNew();
+        var requestName = typeof(TRequest).Name;
 
-        logger.LogInformation("Processing {typeof(TRequest).Name}", requestName);
+        logger.LogInformation("Processing {RequestName}", requestName);
         try
         {
             var response = await next();
-            logger.LogInformation("Processed {typeof(TRequest).Name} in {ElapsedMs} ms", requestName, stopwatch.ElapsedMilliseconds);
+            logger.LogInformation("Processed {RequestName} in {ElapsedMs} ms", requestName, stopwatch.ElapsedMilliseconds);
             return response;
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Failed {typeof(TRequest).Name} after {ElapsedMs} ms", requestName, stopwatch.ElapsedMilliseconds);
+            logger.LogError(ex, "Failed {RequestName} after {ElapsedMs} ms", requestName, stopwatch.ElapsedMilliseconds);
             throw;
         }
     }
