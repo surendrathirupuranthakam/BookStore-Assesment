@@ -1,5 +1,7 @@
 namespace BookStore.Domain.BookAggregate;
 
+using BookStore.Domain.Common;
+
 public class Book
 {
     public string Title { get; private set; } = string.Empty;
@@ -49,12 +51,12 @@ public class Book
     {
         if (string.IsNullOrWhiteSpace(value))
         {
-            throw new ArgumentException($"'{fieldName}' cannot be null or whitespace.", fieldName);
+            throw new DomainArgumentException($"'{fieldName}' cannot be null or whitespace.");
         }
 
         if (value.Trim().Length > maxLength)
         {
-            throw new ArgumentException($"'{fieldName}' cannot exceed {maxLength} characters.", fieldName);
+            throw new DomainArgumentException($"'{fieldName}' cannot exceed {maxLength} characters.");
         }
 
         return value.Trim();
