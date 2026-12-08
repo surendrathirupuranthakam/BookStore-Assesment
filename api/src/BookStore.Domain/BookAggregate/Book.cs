@@ -4,6 +4,7 @@ using BookStore.Domain.Common;
 
 public class Book
 {
+    public Guid Id { get; private set; }
     public string Title { get; private set; } = string.Empty;
     public string Author { get; private set; } = string.Empty;
     public string Isbn { get; private set; } = string.Empty;
@@ -25,19 +26,17 @@ public class Book
     {
         var book = new Book
         {
-            Title = catalogDetails.Title,
-            Author = catalogDetails.Author,
+            Id = Guid.NewGuid(),
+            Title = validate(catalogDetails.Title, nameof(catalogDetails.Title), 500),
+            Author = validate(catalogDetails.Author, nameof(catalogDetails.Author), 200),
             Isbn = scrubISBN(catalogDetails.Isbn),
             PublishedYear = catalogDetails.PublishedYear,
             CoverUrl = string.IsNullOrWhiteSpace(catalogDetails.CoverUrl) ? null : catalogDetails.CoverUrl.Trim(),
-            OpenLibraryKey = catalogDetails.OpenLibraryKey,
-
-            Description = additionalDetails.Description,
-            Genre = additionalDetails.Genre,
-            Price = additionalDetails.Price,
-            Stock = additionalDetails.Stock
+            OpenLibraryKey = validate(catalogDetails.OpenLibraryKey, nameof(catalogDetails.OpenLibraryKey), 100),           
         };
 
+        validate(additionalDetails);
+        book.addAdditionalDetails(additionalDetails);
         return book;
     }
 
@@ -60,6 +59,32 @@ public class Book
         }
 
         return value.Trim();
+    }
+
+    private static void validate(AdditionalDetails additionalDetails)
+    {
+        if (additionalDetails.Price < 0)
+        {
+            throw new DomainException("'Price' cannot be negative.");
+        }
+
+        if (!Enum.IsDefined(additionalDetails.Genre))
+        {
+            throw new DomainException($"Undefined genre '{additionalDetails.Genre}'.");
+        }
+
+        if (additionalDetails.Stock < 0)
+        {
+            throw new DomainException("'Stock' cannot be negative.");
+        }
+    }
+
+    private void addAdditionalDetails(AdditionalDetails additionalDetails)
+    {
+        Description = additionalDetails.Description;
+        Genre = additionalDetails.Genre;
+        Price = additionalDetails.Price;
+        Stock = additionalDetails.Stock;
     }
 
 
