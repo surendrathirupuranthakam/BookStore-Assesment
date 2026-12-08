@@ -1,3 +1,5 @@
+namespace BookStore.Domain.BookAggregate;
+
 public sealed record CatalogDetails(
     string Title,
     string Author,

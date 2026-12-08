@@ -19,16 +19,32 @@ public class Book
 
     }
 
-    public static Book Create(CatalogDetails catalogDetails)
+    public static Book Create(CatalogDetails catalogDetails, AdditionalDetails additionalDetails)
     {
         return new Book
         {
             Title = catalogDetails.Title,
             Author = catalogDetails.Author,
-            Isbn = catalogDetails.Isbn,
+            Isbn = scrubISBN(catalogDetails.Isbn),
             PublishedYear = catalogDetails.PublishedYear,
-            CoverUrl = catalogDetails.CoverUrl,
+            CoverUrl = string.IsNullOrWhiteSpace(catalogDetails.CoverUrl) ? null : catalogDetails.CoverUrl.Trim(),
             OpenLibraryKey = catalogDetails.OpenLibraryKey
+
+            Description = additionalDetails.Description,
+            Genre = additionalDetails.Genre,
+            Price = additionalDetails.Price,
+            Stock = additionalDetails.Stock
         };
+    }
+
+    private string scrubISBN(string? isbn)
+    {
+        if (string.IsNullOrWhiteSpace(isbn))
+        {
+            return null;
+        }
+        var scrubbed = raw.Replace("-", "").Replace(" ", "").ToUpperInvariant();
+        return scrubbed.Length == 13 || scrubbed.Length == 10 ? scrubber: null
+        
     }
 }
