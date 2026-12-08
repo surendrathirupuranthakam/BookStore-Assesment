@@ -1,4 +1,4 @@
-namespace BookStore.Application.Abstractions.Mediator;
+namespace BookStore.Application.Mediator;
 
 public delegate Task<TResponse> RequestHandlerDelegate<TResponse>();
 
