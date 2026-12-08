@@ -21,7 +21,7 @@ public class Book
 
     public static Book Create(CatalogDetails catalogDetails, AdditionalDetails additionalDetails)
     {
-        return new Book
+        var book = new Book
         {
             Title = catalogDetails.Title,
             Author = catalogDetails.Author,
@@ -35,6 +35,8 @@ public class Book
             Price = additionalDetails.Price,
             Stock = additionalDetails.Stock
         };
+
+        return book;
     }
 
     private static string scrubISBN(string isbn)
@@ -42,4 +44,21 @@ public class Book
         var scrubbed = isbn.Replace("-", "").Replace(" ", "").ToUpperInvariant();
         return scrubbed;
     }
+
+    private static string validate(string? value, string fieldName, int maxLength)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            throw new ArgumentException($"'{fieldName}' cannot be null or whitespace.", fieldName);
+        }
+
+        if (value.Trim().Length > maxLength)
+        {
+            throw new ArgumentException($"'{fieldName}' cannot exceed {maxLength} characters.", fieldName);
+        }
+
+        return value.Trim();
+    }
+
+
 }
