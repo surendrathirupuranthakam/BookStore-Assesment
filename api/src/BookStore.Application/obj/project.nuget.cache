@@ -1,11 +1,20 @@
 {
   "version": 2,
-  "dgSpecHash": "1I2/hppPmvQ=",
+  "dgSpecHash": "oGvip4OLT+E=",
   "success": true,
   "projectFilePath": "/Users/surendrathirupuranthakam/bookstore/api/src/BookStore.Application/BookStore.Application.csproj",
   "expectedPackageFiles": [
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.entityframeworkcore/10.0.15/microsoft.entityframeworkcore.10.0.15.nupkg.sha512",
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.entityframeworkcore.abstractions/10.0.15/microsoft.entityframeworkcore.abstractions.10.0.15.nupkg.sha512",
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.entityframeworkcore.analyzers/10.0.15/microsoft.entityframeworkcore.analyzers.10.0.15.nupkg.sha512",
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.extensions.caching.abstractions/10.0.15/microsoft.extensions.caching.abstractions.10.0.15.nupkg.sha512",
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.extensions.caching.memory/10.0.15/microsoft.extensions.caching.memory.10.0.15.nupkg.sha512",
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.extensions.dependencyinjection/10.0.15/microsoft.extensions.dependencyinjection.10.0.15.nupkg.sha512",
     "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/10.0.15/microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512",
-    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.extensions.logging.abstractions/10.0.15/microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512"
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.extensions.logging/10.0.15/microsoft.extensions.logging.10.0.15.nupkg.sha512",
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.extensions.logging.abstractions/10.0.15/microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512",
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.extensions.options/10.0.15/microsoft.extensions.options.10.0.15.nupkg.sha512",
+    "/Users/surendrathirupuranthakam/.nuget/packages/microsoft.extensions.primitives/10.0.15/microsoft.extensions.primitives.10.0.15.nupkg.sha512"
   ],
   "logs": []
 }
