@@ -1,12 +1,16 @@
+using BookStore.Application;
+using BookStore.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+await app.Services.MigrateDatabaseAsync();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -15,5 +19,3 @@ if (app.Environment.IsDevelopment())
 app.MapGet("/", () => Results.Redirect("/openapi/v1.json"));
 
 app.Run();
-
-
