@@ -1,11 +1,48 @@
 {
   "version": 4,
   "targets": {
-    "net10.0": {}
+    "net10.0": {
+      "BookStore.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "BookStore.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/BookStore.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BookStore.Application.dll": {}
+        }
+      },
+      "BookStore.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/BookStore.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BookStore.Domain.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "BookStore.Application/1.0.0": {
+      "type": "project",
+      "path": "../BookStore.Application/BookStore.Application.csproj",
+      "msbuildProject": "../BookStore.Application/BookStore.Application.csproj"
+    },
+    "BookStore.Domain/1.0.0": {
+      "type": "project",
+      "path": "../BookStore.Domain/BookStore.Domain.csproj",
+      "msbuildProject": "../BookStore.Domain/BookStore.Domain.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0": []
+    "net10.0": [
+      "BookStore.Application >= 1.0.0"
+    ]
   },
   "packageFolders": {
     "/Users/surendrathirupuranthakam/.nuget/packages/": {}
@@ -33,10 +70,15 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "/Users/surendrathirupuranthakam/bookstore/api/src/BookStore.Application/BookStore.Application.csproj": {
+              "projectPath": "/Users/surendrathirupuranthakam/bookstore/api/src/BookStore.Application/BookStore.Application.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
+        "allWarningsAsErrors": true,
         "warnAsError": [
           "NU1605"
         ]
