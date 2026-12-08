@@ -28,7 +28,7 @@ public class Book
             Isbn = scrubISBN(catalogDetails.Isbn),
             PublishedYear = catalogDetails.PublishedYear,
             CoverUrl = string.IsNullOrWhiteSpace(catalogDetails.CoverUrl) ? null : catalogDetails.CoverUrl.Trim(),
-            OpenLibraryKey = catalogDetails.OpenLibraryKey
+            OpenLibraryKey = catalogDetails.OpenLibraryKey,
 
             Description = additionalDetails.Description,
             Genre = additionalDetails.Genre,
@@ -37,14 +37,9 @@ public class Book
         };
     }
 
-    private string scrubISBN(string? isbn)
+    private static string scrubISBN(string isbn)
     {
-        if (string.IsNullOrWhiteSpace(isbn))
-        {
-            return null;
-        }
-        var scrubbed = raw.Replace("-", "").Replace(" ", "").ToUpperInvariant();
-        return scrubbed.Length == 13 || scrubbed.Length == 10 ? scrubber: null
-        
+        var scrubbed = isbn.Replace("-", "").Replace(" ", "").ToUpperInvariant();
+        return scrubbed;
     }
 }
