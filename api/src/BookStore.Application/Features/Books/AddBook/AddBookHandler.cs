@@ -24,7 +24,14 @@ internal sealed class AddBookHandler(IBookStoreDbContext db) : IRequestHandler<A
 
         db.Books.Add(book);
 
-        await db.SaveChangesAsync(ct);
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            throw new BookAlreadyExistsException($"Database constraint violation: A book with key '{book.OpenLibraryKey}' or ISBN '{book.Isbn}' already exists.");
+        }
 
         return BookDto.From(book);
     }
