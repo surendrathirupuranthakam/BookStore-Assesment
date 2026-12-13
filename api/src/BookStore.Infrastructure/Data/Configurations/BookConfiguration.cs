@@ -2,7 +2,7 @@ using BookStore.Domain.BookAggregate;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BookStore.Infrastructure.Persistence.Configurations;
+namespace BookStore.Infrastructure.Data.Configurations;
 
 internal sealed class BookConfiguration : IEntityTypeConfiguration<Book>
 {
@@ -12,7 +12,7 @@ internal sealed class BookConfiguration : IEntityTypeConfiguration<Book>
         builder.HasKey(b => b.Id);
 
         builder.Property(b => b.Title).HasMaxLength(500).IsRequired();
-        builder.Property(b => b.Author).HasMaxLength(500).IsRequired();
+        builder.Property(b => b.Author).HasMaxLength(200).IsRequired();
         builder.Property(b => b.Isbn).HasMaxLength(13).IsRequired();
         builder.Property(b => b.CoverUrl).HasMaxLength(500);
         builder.Property(b => b.OpenLibraryKey).HasMaxLength(100).IsRequired();

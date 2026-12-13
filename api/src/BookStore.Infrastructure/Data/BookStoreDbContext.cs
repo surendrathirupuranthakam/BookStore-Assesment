@@ -2,7 +2,7 @@ using BookStore.Application.Abstractions;
 using BookStore.Domain.BookAggregate;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookStore.Infrastructure.Persistence;
+namespace BookStore.Infrastructure.Data;
 
 public sealed class BookStoreDbContext(DbContextOptions<BookStoreDbContext> options)
     : DbContext(options), IBookStoreDbContext

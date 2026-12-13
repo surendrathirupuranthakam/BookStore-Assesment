@@ -1,5 +1,5 @@
 using BookStore.Application.Abstractions;
-using BookStore.Infrastructure.Persistence;
+using BookStore.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
