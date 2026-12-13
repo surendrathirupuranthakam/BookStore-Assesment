@@ -2,6 +2,7 @@ using BookStore.Application.Messaging;
 using BookStore.Application.Abstractions;
 using BookStore.Domain.BookAggregate;
 using Microsoft.EntityFrameworkCore;
+using BookStore.Application.Exceptions;
 
 namespace BookStore.Application.Features.Books.AddBook;
 
