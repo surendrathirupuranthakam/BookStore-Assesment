@@ -1,5 +1,7 @@
 using System.Diagnostics;
+using BookStore.Application.Exceptions;
 using BookStore.Application.Messaging;
+using BookStore.Domain.Common;
 using Microsoft.Extensions.Logging;
 
 namespace BookStore.Application.Middleware;
@@ -19,6 +21,11 @@ public sealed class LoggingMiddleware<TRequest, TResponse>(ILogger<LoggingMiddle
             var response = await next();
             logger.LogInformation("Processed {RequestName} in {ElapsedMs} ms", requestName, stopwatch.ElapsedMilliseconds);
             return response;
+        }
+        catch (Exception ex) when (ex is IExpectedException or DomainException or DomainArgumentException)
+        {
+            logger.LogWarning("Rejected {RequestName} after {ElapsedMs} ms: {Reason}", requestName, stopwatch.ElapsedMilliseconds, ex.Message);
+            throw;
         }
         catch (Exception ex)
         {
