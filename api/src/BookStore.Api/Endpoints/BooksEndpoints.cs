@@ -14,6 +14,14 @@ public static class BooksEndpoints
             .WithName("GetBooks")
             .WithSummary("List store books with genre filter, paging and sorting.");
 
+        books.MapPost("/", async (AddBookCommand command, ISender sender, CancellationToken ct) =>
+        {
+            var created = await sender.Send(command, ct);
+            return TypedResults.Created($"/api/books/{created.Id}", created);
+        })
+        .WithName("AddBook")
+        .WithSummary("Add selected book from the catalog, appending genre, price and stock.");
+
         return app;
     }
 }
