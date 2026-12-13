@@ -15,7 +15,6 @@ public sealed record BookDto(
     decimal Price,
     int Stock)
 {
-
      public static BookDto From(Book b) => new(
         b.Id, b.Title, b.Author, b.Isbn, b.PublishedYear, b.CoverUrl, b.OpenLibraryKey,
         b.Description, b.Genre, b.Price, b.Stock);
