@@ -1,5 +1,6 @@
 using BookStore.Application.Features.Books.GetBooks;
 using BookStore.Application.Messaging;
+using BookStore.Application.Features.Books.AddBook;
 
 namespace BookStore.Api.Endpoints;
 
