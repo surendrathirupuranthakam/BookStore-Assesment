@@ -1,6 +1,22 @@
-@BookStore.Api_HostAddress = http://localhost:5116
+@Api_HostAddress = http://localhost:5116
 
-GET {{BookStore.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### List books, default paging
+GET {{Api_HostAddress}}/api/books
 
-###
+
+### Add a book
+POST {{Api_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "isbn": "9780441013593",
+  "publishedYear": 1965,
+  "coverUrl": "https://covers.openlibrary.org/b/id/11481354-M.jpg",
+  "openLibraryKey": "/works/OL893414W",
+  "description": null,
+  "genre": "SciFi",
+  "price": 9.99,
+  "stock": 3
+}
