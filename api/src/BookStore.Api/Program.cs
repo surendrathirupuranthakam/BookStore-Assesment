@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using BookStore.Api.Endpoints;
 using BookStore.Application;
 using BookStore.Infrastructure;
+using BookStore.Api.Errors;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,7 +13,11 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
 var app = builder.Build();
+app.UseExceptionHandler();
 
 await app.Services.MigrateDatabaseAsync();
 
