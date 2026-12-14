@@ -12,7 +12,7 @@
     <p class="error">{{ search.error() }}</p>
   } @else if (search.searched() && search.results().length === 0) {
     <p>No results. Try a different title, author or ISBN.</p>
-  } @else if (search.results().length > 0) {
+  } @else if (search.results().length > 0 && !selected()) {
     <ul>
       @for (hit of search.results(); track hit.openLibraryKey) {
         <li>
@@ -21,9 +21,36 @@
           }
           <strong>{{ hit.title }}</strong> by {{ hit.author }}
           @if (hit.publishedYear) { ({{ hit.publishedYear }}) }
-          @if (!hit.isbn) { <em>no ISBN, cannot be added</em> }
+          @if (hit.isbn) {
+            <button type="button" (click)="select(hit)">Select</button>
+          } @else {
+            <em>no ISBN, cannot be added</em>
+          }
         </li>
       }
     </ul>
+  }
+
+  @if (selected(); as hit) {
+    <form (submit)="onSave($event, genre.value, price.value, stock.value, description.value)">
+      <p>Adding <strong>{{ hit.title }}</strong> by {{ hit.author }}</p>
+      <label>Genre
+        <select #genre required>
+          @for (g of genres; track g) {
+            <option [value]="g">{{ g }}</option>
+          }
+        </select>
+      </label>
+      <label>Price <input #price type="number" min="0" step="0.01" required /></label>
+      <label>Stock <input #stock type="number" min="0" step="1" value="0" /></label>
+      <label>Description <input #description type="text" /></label>
+
+      @if (store.saveError()) {
+        <p class="error">{{ store.saveError() }}</p>
+      }
+
+      <button type="submit" [disabled]="store.saving()">Save</button>
+      <button type="button" (click)="cancel()">Cancel</button>
+    </form>
   }
 </section>

@@ -1,9 +1,10 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { Book } from '../domain/book';
+import { Book, NewBook } from '../domain/book';
 import { BookRepository } from '../domain/book-repository';
 import { Genre } from '../domain/genre';
+import { toError } from './api-error';
 
 interface PagedResponse<T> {
   items: T[];
@@ -24,5 +25,13 @@ export class HttpBookRepository extends BookRepository {
     }
     const response = await firstValueFrom(this.http.get<PagedResponse<Book>>(this.baseUrl, { params }));
     return response.items;
+  }
+
+  async add(book: NewBook): Promise<Book> {
+    try {
+      return await firstValueFrom(this.http.post<Book>(this.baseUrl, book));
+    } catch (err) {
+      throw toError(err);
+    }
   }
 } 

@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { Book } from '../domain/book';
+import { Book, NewBook } from '../domain/book';
 import { BookRepository } from '../domain/book-repository';
 import { Genre } from '../domain/genre';
 
@@ -11,6 +11,11 @@ export class BookStore {
   private readonly _loading = signal(false);
   private readonly _error = signal<string | null>(null);
   private readonly _selectedGenre = signal<Genre | null>(null);
+
+  private readonly _saving = signal(false);
+  private readonly _saveError = signal<string | null>(null);
+  readonly saving = this._saving.asReadonly();
+  readonly saveError = this._saveError.asReadonly();
   
   readonly selectedGenre = this._selectedGenre.asReadonly();
   readonly books = this._books.asReadonly();
@@ -26,6 +31,21 @@ export class BookStore {
       this._error.set('Could not load books. Is the API running?');
     } finally {
       this._loading.set(false);
+    }
+  }
+
+  async addBook(book: NewBook): Promise<boolean> {
+    this._saving.set(true);
+    this._saveError.set(null);
+    try {
+      await this.repository.add(book);
+      await this.loadBooks();
+      return true;
+    } catch (err) {
+      this._saveError.set(err instanceof Error ? err.message : 'Could not save the book.');
+      return false;
+    } finally {
+      this._saving.set(false);
     }
   }
 

@@ -13,3 +13,5 @@ export interface Book {
   price: number;
   stock: number;
 }
+
+export type NewBook = Omit<Book, 'id'>;

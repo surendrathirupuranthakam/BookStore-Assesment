@@ -1,2 +1,4 @@
 li { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; }
 .error { color: #b00020; }
+
+label { display: block; margin: 0.25rem 0; }
