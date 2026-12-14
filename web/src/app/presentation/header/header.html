@@ -1,8 +1,8 @@
-<header>
-  <h1>Book Store</h1>
-  <label>
+<header class="flex items-center justify-between border-b pb-4">
+  <h1 class="text-2xl font-semibold">Book Store</h1>
+  <label class="flex items-center gap-2 text-sm">
     Genre
-    <select [value]="store.selectedGenre() ?? ''" (change)="onGenreChange($event)">
+    <select class="rounded border px-2 py-1" [value]="store.selectedGenre() ?? ''" (change)="onGenreChange($event)">
       <option value="">All</option>
       @for (genre of genres; track genre) {
         <option [value]="genre">{{ genre }}</option>
