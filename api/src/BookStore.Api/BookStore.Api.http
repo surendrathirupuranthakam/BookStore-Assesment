@@ -20,3 +20,9 @@ Content-Type: application/json
   "price": 9.99,
   "stock": 3
 }
+
+### Search the catalog
+GET {{Api_HostAddress}}/api/catalog/search?searchTerm=dune&maxResults=5
+
+### Search with an empty term, expect 400
+GET {{Api_HostAddress}}/api/catalog/search?searchTerm=%20&maxResults=5

@@ -20,7 +20,11 @@ internal sealed class GlobalExceptionHandler(
         {
             status = StatusCodes.Status409Conflict;
         }
-
+        else if (exception is CatalogUnavailableException)
+        {
+            status = StatusCodes.Status503ServiceUnavailable;
+        }
+        
         if (status == StatusCodes.Status500InternalServerError)
         {
             logger.LogError(exception, "Unhandled exception for {Method} {Path}", context.Request.Method, context.Request.Path);

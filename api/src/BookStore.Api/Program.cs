@@ -28,5 +28,6 @@ if (app.Environment.IsDevelopment())
 
 app.MapGet("/", () => Results.Redirect("/openapi/v1.json")).ExcludeFromDescription();
 app.MapBooksEndpoints();
+app.MapCatalogEndpoints();
 
 app.Run();
