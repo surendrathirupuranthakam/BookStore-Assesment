@@ -1,0 +1,35 @@
+<main>
+  @if (store.loading()) {
+    <p>Loading books! Please wait…</p>
+  } @else if (store.error()) {
+    <p class="error">{{ store.error() }}</p>
+    <button type="button" (click)="store.loadBooks()">Retry</button>
+  } @else if (store.books().length === 0) {
+    <p>No books to display. Add one to get started.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Cover</th><th>Title</th><th>Author</th><th>Year</th><th>Genre</th><th>Price</th><th>Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (book of store.books(); track book.id) {
+          <tr>
+            <td>
+              @if (book.coverUrl) {
+                <img [src]="book.coverUrl" [alt]="book.title" width="40" />
+              }
+            </td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.publishedYear }}</td>
+            <td>{{ book.genre }}</td>
+            <td>{{ book.price | currency }}</td>
+            <td>{{ book.stock }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</main>
