@@ -1,17 +1,22 @@
 <main>
   <app-add-book />
+
+  @if (store.saveError() && !editing()) {
+    <p class="error">{{ store.saveError() }}</p>
+  }
+
   @if (store.loading()) {
-    <p>Loading books! Please wait…</p>
+    <p>Loading books…</p>
   } @else if (store.error()) {
     <p class="error">{{ store.error() }}</p>
     <button type="button" (click)="store.loadBooks()">Retry</button>
   } @else if (store.books().length === 0) {
-    <p>No books to display. Add one to get started.</p>
+    <p>No books yet. Add one to get started.</p>
   } @else {
     <table>
       <thead>
         <tr>
-          <th>Cover</th><th>Title</th><th>Author</th><th>Year</th><th>Genre</th><th>Price</th><th>Stock</th>
+          <th>Cover</th><th>Title</th><th>Author</th><th>Year</th><th>Genre</th><th>Price</th><th>Stock</th><th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -25,9 +30,33 @@
             <td>{{ book.title }}</td>
             <td>{{ book.author }}</td>
             <td>{{ book.publishedYear }}</td>
-            <td>{{ book.genre }}</td>
-            <td>{{ book.price | currency }}</td>
-            <td>{{ book.stock }}</td>
+
+            @if (editing()?.id === book.id) {
+              <td>
+                <select #genre>
+                  @for (g of genres; track g) {
+                    <option [value]="g" [selected]="g === book.genre">{{ g }}</option>
+                  }
+                </select>
+              </td>
+              <td><input #price type="number" min="0" step="0.01" [value]="book.price" /></td>
+              <td><input #stock type="number" min="0" step="1" [value]="book.stock" /></td>
+              <td>
+                <button type="button" (click)="saveEdit(book, genre.value, price.value, stock.value)" [disabled]="store.saving()">Save</button>
+                <button type="button" (click)="cancelEdit()">Cancel</button>
+                @if (store.saveError()) {
+                  <span class="error">{{ store.saveError() }}</span>
+                }
+              </td>
+            } @else {
+              <td>{{ book.genre }}</td>
+              <td>{{ book.price | currency }}</td>
+              <td>{{ book.stock }}</td>
+              <td>
+                <button type="button" (click)="startEdit(book)">Edit</button>
+                <button type="button" (click)="remove(book)">Delete</button>
+              </td>
+            }
           </tr>
         }
       </tbody>

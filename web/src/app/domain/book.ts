@@ -15,3 +15,4 @@ export interface Book {
 }
 
 export type NewBook = Omit<Book, 'id'>;
+export type BookUpdate = Pick<Book, 'description' | 'genre' | 'price' | 'stock'>;

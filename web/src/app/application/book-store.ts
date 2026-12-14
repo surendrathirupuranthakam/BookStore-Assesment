@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { Book, NewBook } from '../domain/book';
+import { Book, BookUpdate, NewBook } from '../domain/book';
 import { BookRepository } from '../domain/book-repository';
 import { Genre } from '../domain/genre';
 
@@ -46,6 +46,31 @@ export class BookStore {
       return false;
     } finally {
       this._saving.set(false);
+    }
+  }
+
+  async updateBook(id: string, changes: BookUpdate): Promise<boolean> {
+    this._saving.set(true);
+    this._saveError.set(null);
+    try {
+      await this.repository.update(id, changes);
+      await this.loadBooks();
+      return true;
+    } catch (err) {
+      this._saveError.set(err instanceof Error ? err.message : 'Could not update the book.');
+      return false;
+    } finally {
+      this._saving.set(false);
+    }
+  }
+
+  async deleteBook(id: string): Promise<void> {
+    this._saveError.set(null);
+    try {
+      await this.repository.remove(id);
+      await this.loadBooks();
+    } catch (err) {
+      this._saveError.set(err instanceof Error ? err.message : 'Could not delete the book.');
     }
   }
 
