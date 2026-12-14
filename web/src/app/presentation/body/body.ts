@@ -4,10 +4,12 @@ import { BookStore } from '../../application/book-store';
 import { Book } from '../../domain/book';
 import { GENRES, Genre } from '../../domain/genre';
 import { AddBook } from '../add-book/add-book';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
   selector: 'app-body',
-  imports: [CurrencyPipe, AddBook],
+  imports: [CurrencyPipe, AddBook, ButtonModule, InputTextModule],
   templateUrl: './body.html',
   styleUrl: './body.css',
 })

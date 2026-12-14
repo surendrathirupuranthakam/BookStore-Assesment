@@ -3,9 +3,12 @@ import { BookStore } from '../../application/book-store';
 import { CatalogSearch } from '../../application/catalog-search';
 import { CatalogBook } from '../../domain/catalog-book';
 import { GENRES, Genre } from '../../domain/genre';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
   selector: 'app-add-book',
+  imports: [ButtonModule, InputTextModule],
   templateUrl: './add-book.html',
   styleUrl: './add-book.css',
 })

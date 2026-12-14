@@ -1,11 +1,19 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeuix/themes/aura';
 import { infrastructureProviders } from './infrastructure/providers';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
+    providePrimeNG({
+      theme: {
+        preset: Aura,
+        options: { cssLayer: { name: 'primeng', order: 'theme, base, primeng' } },
+      },
+    }),
     ...infrastructureProviders,
   ],
 };

@@ -9,7 +9,7 @@
     <p class="text-gray-500">Loading books…</p>
   } @else if (store.error()) {
     <p class="text-red-700">{{ store.error() }}</p>
-    <button type="button" class="w-fit rounded border px-2 py-1 hover:bg-gray-100" (click)="store.loadBooks()">Retry</button>
+    <p-button label="Retry" size="small" severity="secondary" (onClick)="store.loadBooks()" />
   } @else if (store.books().length === 0) {
     <p class="text-gray-500">No books yet. Add one to get started.</p>
   } @else {
@@ -40,18 +40,18 @@
 
             @if (editing()?.id === book.id) {
               <td class="p-2">
-                <select #genre class="rounded border px-2 py-1">
+                <select #genre pInputText>
                   @for (g of genres; track g) {
                     <option [value]="g" [selected]="g === book.genre">{{ g }}</option>
                   }
                 </select>
               </td>
-              <td class="p-2"><input #price type="number" min="0" step="0.01" class="w-24 rounded border px-2 py-1" [value]="book.price" /></td>
-              <td class="p-2"><input #stock type="number" min="0" step="1" class="w-20 rounded border px-2 py-1" [value]="book.stock" /></td>
+              <td class="p-2"><input #price pInputText type="number" min="0" step="0.01" class="w-24" [value]="book.price" /></td>
+              <td class="p-2"><input #stock pInputText type="number" min="0" step="1" class="w-20" [value]="book.stock" /></td>
               <td class="p-2">
                 <div class="flex items-center gap-2">
-                  <button type="button" class="rounded border px-2 py-1 hover:bg-gray-100" (click)="saveEdit(book, genre.value, price.value, stock.value)" [disabled]="store.saving()">Save</button>
-                  <button type="button" class="rounded border px-2 py-1 hover:bg-gray-100" (click)="cancelEdit()">Cancel</button>
+                  <p-button label="Save" size="small" (onClick)="saveEdit(book, genre.value, price.value, stock.value)" [disabled]="store.saving()" />
+                  <p-button label="Cancel" size="small" severity="secondary" (onClick)="cancelEdit()" />
                   @if (store.saveError()) {
                     <span class="text-red-700">{{ store.saveError() }}</span>
                   }
@@ -63,8 +63,8 @@
               <td class="p-2">{{ book.stock }}</td>
               <td class="p-2">
                 <div class="flex gap-2">
-                  <button type="button" class="rounded border px-2 py-1 hover:bg-gray-100" (click)="startEdit(book)">Edit</button>
-                  <button type="button" class="rounded border px-2 py-1 hover:bg-gray-100" (click)="remove(book)">Delete</button>
+                  <p-button label="Edit" size="small" severity="secondary" (onClick)="startEdit(book)" />
+                  <p-button label="Delete" size="small" severity="danger" (onClick)="remove(book)" />
                 </div>
               </td>
             }

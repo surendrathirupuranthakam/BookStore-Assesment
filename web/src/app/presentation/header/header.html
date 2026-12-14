@@ -1,12 +1,10 @@
 <header class="flex items-center justify-between border-b pb-4">
   <h1 class="text-2xl font-semibold">Book Store</h1>
-  <label class="flex items-center gap-2 text-sm">
-    Genre
-    <select class="rounded border px-2 py-1" [value]="store.selectedGenre() ?? ''" (change)="onGenreChange($event)">
-      <option value="">All</option>
-      @for (genre of genres; track genre) {
-        <option [value]="genre">{{ genre }}</option>
-      }
-    </select>
-  </label>
+  <p-select
+    class="w-48"
+    [options]="genres"
+    [ngModel]="store.selectedGenre()"
+    (ngModelChange)="store.setGenre($event)"
+    placeholder="All genres"
+    [showClear]="true" />
 </header>

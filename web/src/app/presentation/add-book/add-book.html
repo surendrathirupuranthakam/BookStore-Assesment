@@ -2,8 +2,8 @@
   <h2 class="text-lg font-semibold">Add a book</h2>
 
   <form class="flex gap-2" (submit)="onSearch($event, searchTerm.value)">
-    <input #searchTerm type="search" class="flex-1 rounded border px-2 py-1" placeholder="Search by title, author or ISBN" required />
-    <button type="submit" class="rounded border px-3 py-1 hover:bg-gray-100 disabled:opacity-50" [disabled]="search.searching()">Search</button>
+    <input #searchTerm pInputText type="search" class="flex-1" placeholder="Search by title, author or ISBN" required />
+    <p-button type="submit" label="Search" size="small" [disabled]="search.searching()" />
   </form>
 
   @if (search.searching()) {
@@ -24,7 +24,7 @@
             @if (hit.publishedYear) { ({{ hit.publishedYear }}) }
           </span>
           @if (hit.isbn) {
-            <button type="button" class="rounded border px-2 py-1 hover:bg-gray-100" (click)="select(hit)">Select</button>
+            <p-button label="Select" size="small" severity="secondary" (onClick)="select(hit)" />
           } @else {
             <em class="text-sm text-gray-500">no ISBN, cannot be added</em>
           }
@@ -39,7 +39,7 @@
 
       <label class="flex items-center gap-2">
         <span class="w-24">Genre</span>
-        <select #genre class="rounded border px-2 py-1" required>
+        <select #genre pInputText required>
           @for (g of genres; track g) {
             <option [value]="g">{{ g }}</option>
           }
@@ -47,15 +47,15 @@
       </label>
       <label class="flex items-center gap-2">
         <span class="w-24">Price</span>
-        <input #price type="number" min="0" step="0.01" class="w-28 rounded border px-2 py-1" required />
+        <input #price pInputText type="number" min="0" step="0.01" class="w-28" required />
       </label>
       <label class="flex items-center gap-2">
         <span class="w-24">Stock</span>
-        <input #stock type="number" min="0" step="1" value="0" class="w-28 rounded border px-2 py-1" />
+        <input #stock pInputText type="number" min="0" step="1" value="0" class="w-28" />
       </label>
       <label class="flex items-center gap-2">
         <span class="w-24">Description</span>
-        <input #description type="text" class="flex-1 rounded border px-2 py-1" />
+        <input #description pInputText type="text" class="flex-1" />
       </label>
 
       @if (store.saveError()) {
@@ -63,8 +63,8 @@
       }
 
       <div class="flex gap-2">
-        <button type="submit" class="rounded border px-3 py-1 hover:bg-gray-100 disabled:opacity-50" [disabled]="store.saving()">Save</button>
-        <button type="button" class="rounded border px-3 py-1 hover:bg-gray-100" (click)="cancel()">Cancel</button>
+        <p-button type="submit" label="Save" size="small" [disabled]="store.saving()" />
+        <p-button label="Cancel" size="small" severity="secondary" (onClick)="cancel()" />
       </div>
     </form>
   }
