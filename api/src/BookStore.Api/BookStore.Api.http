@@ -28,7 +28,10 @@ GET {{Api_HostAddress}}/api/catalog/search?searchTerm=dune&maxResults=5
 GET {{Api_HostAddress}}/api/catalog/search?searchTerm=%20&maxResults=5
 
 ### Get one book
-GET {{Api_HostAddress}}/api/books/PASTE-DUNE-ID-HERE
+GET {{Api_HostAddress}}/api/books/34453870-fba5-4cc2-9343-2d53408d042f
 
 ### Get a missing book, expect 404
 GET {{Api_HostAddress}}/api/books/00000000-0000-0000-0000-000000000000
+
+### Delete a book
+DELETE {{Api_HostAddress}}/api/books/34453870-fba5-4cc2-9343-2d53408d042f
