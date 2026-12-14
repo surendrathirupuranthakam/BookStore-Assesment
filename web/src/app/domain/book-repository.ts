@@ -1,5 +1,6 @@
 import { Book } from './book';
+import { Genre } from './genre';
 
 export abstract class BookRepository {
-  abstract list(): Promise<Book[]>;
+  abstract list(genre: Genre | null): Promise<Book[]>;
 }

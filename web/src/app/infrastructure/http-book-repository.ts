@@ -1,8 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Book } from '../domain/book';
 import { BookRepository } from '../domain/book-repository';
+import { Genre } from '../domain/genre';
 
 interface PagedResponse<T> {
   items: T[];
@@ -16,8 +17,12 @@ export class HttpBookRepository extends BookRepository {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = '/api/books';
 
-  async list(): Promise<Book[]> {
-    const response = await firstValueFrom(this.http.get<PagedResponse<Book>>(this.baseUrl));
+  async list(genre: Genre | null): Promise<Book[]> {
+    let params = new HttpParams();
+    if (genre) {
+      params = params.set('genre', genre);
+    }
+    const response = await firstValueFrom(this.http.get<PagedResponse<Book>>(this.baseUrl, { params }));
     return response.items;
   }
-}
+} 
