@@ -1,0 +1,29 @@
+<section>
+  <h2>Add a book</h2>
+
+  <form (submit)="onSearch($event, searchTerm.value)">
+    <input #searchTerm type="search" placeholder="Search by title, author or ISBN" required />
+    <button type="submit" [disabled]="search.searching()">Search</button>
+  </form>
+
+  @if (search.searching()) {
+    <p>Searching the catalog…</p>
+  } @else if (search.error()) {
+    <p class="error">{{ search.error() }}</p>
+  } @else if (search.searched() && search.results().length === 0) {
+    <p>No results. Try a different title, author or ISBN.</p>
+  } @else if (search.results().length > 0) {
+    <ul>
+      @for (hit of search.results(); track hit.openLibraryKey) {
+        <li>
+          @if (hit.coverUrl) {
+            <img [src]="hit.coverUrl" [alt]="hit.title" width="32" />
+          }
+          <strong>{{ hit.title }}</strong> by {{ hit.author }}
+          @if (hit.publishedYear) { ({{ hit.publishedYear }}) }
+          @if (!hit.isbn) { <em>no ISBN, cannot be added</em> }
+        </li>
+      }
+    </ul>
+  }
+</section>
