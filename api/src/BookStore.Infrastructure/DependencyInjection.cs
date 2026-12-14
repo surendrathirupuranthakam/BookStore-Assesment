@@ -3,6 +3,7 @@ using BookStore.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using BookStore.Infrastructure.OpenLibrary;
 
 namespace BookStore.Infrastructure;
 
@@ -15,6 +16,13 @@ public static class DependencyInjection
         services.AddDbContext<BookStoreDbContext>(options => options.UseSqlite(connectionString));
 
         services.AddScoped<IBookStoreDbContext>(sp => sp.GetRequiredService<BookStoreDbContext>());
+
+        services.AddHttpClient<IBookCatalog, OpenLibraryClient>(client =>
+        {
+            client.BaseAddress = new Uri(configuration["OpenLibrary:BaseUrl"] ?? "https://openlibrary.org/");
+            client.Timeout = TimeSpan.FromSeconds(10);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("BookStore/1.0");
+        });
 
         return services;
     }
