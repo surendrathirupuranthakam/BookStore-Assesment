@@ -28,10 +28,27 @@ GET {{Api_HostAddress}}/api/catalog/search?searchTerm=dune&maxResults=5
 GET {{Api_HostAddress}}/api/catalog/search?searchTerm=%20&maxResults=5
 
 ### Get one book
-GET {{Api_HostAddress}}/api/books/34453870-fba5-4cc2-9343-2d53408d042f
+GET {{Api_HostAddress}}/api/books/81faab29-b0b7-4248-bbab-70e7ba9533e0
 
 ### Get a missing book, expect 404
 GET {{Api_HostAddress}}/api/books/00000000-0000-0000-0000-000000000000
 
 ### Delete a book
-DELETE {{Api_HostAddress}}/api/books/34453870-fba5-4cc2-9343-2d53408d042f
+DELETE {{Api_HostAddress}}/api/books/81faab29-b0b7-4248-bbab-70e7ba9533e0
+
+### Update a book's store fields
+PUT {{Api_HostAddress}}/api/books/4dd6de46-a1c8-468d-8b5c-7f2e59655c46
+Content-Type: application/json
+
+{
+  "description": "Paul Atreides and the desert planet Arrakis.",
+  "genre": "Fantasy",
+  "price": 12.99,
+  "stock": 5
+}
+
+### Update with a negative price, expect 400
+PUT {{Api_HostAddress}}/api/books/PASTE-DUNE-ID-HERE
+Content-Type: application/json
+
+{ "genre": "SciFi", "price": -1, "stock": 5 }

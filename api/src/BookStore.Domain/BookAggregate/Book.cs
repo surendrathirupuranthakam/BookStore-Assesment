@@ -40,6 +40,12 @@ public class Book
         return book;
     }
 
+    public void UpdateDetails(AdditionalDetails additionalDetails)
+    {
+        validate(additionalDetails);
+        addAdditionalDetails(additionalDetails);
+    }
+
     private static string scrubISBN(string isbn)
     {
         var scrubbed = isbn.Replace("-", "").Replace(" ", "").ToUpperInvariant();

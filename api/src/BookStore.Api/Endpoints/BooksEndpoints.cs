@@ -3,6 +3,7 @@ using BookStore.Application.Messaging;
 using BookStore.Application.Features.Books.AddBook;
 using BookStore.Application.Features.Books.GetBookById;
 using BookStore.Application.Features.Books.DeleteBook;
+using BookStore.Application.Features.Books.UpdateBook;
 
 namespace BookStore.Api.Endpoints;
 
@@ -37,6 +38,11 @@ public static class BooksEndpoints
         })
         .WithName("DeleteBook")
         .WithSummary("Remove a book from the store.");
+
+        books.MapPut("/{id:guid}", async (Guid id, UpdateBookCommand command, ISender sender, CancellationToken ct) =>
+        TypedResults.Ok(await sender.Send(command with { Id = id }, ct)))
+        .WithName("UpdateBook")
+        .WithSummary("Update the store-owned fields of a book: description, genre, price and stock.");
 
         return app;
     }
