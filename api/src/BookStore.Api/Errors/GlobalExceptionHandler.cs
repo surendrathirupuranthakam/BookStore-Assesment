@@ -24,6 +24,10 @@ internal sealed class GlobalExceptionHandler(
         {
             status = StatusCodes.Status503ServiceUnavailable;
         }
+        else if (exception is BookNotFoundException)
+        {
+            status = StatusCodes.Status404NotFound;
+        }
         
         if (status == StatusCodes.Status500InternalServerError)
         {

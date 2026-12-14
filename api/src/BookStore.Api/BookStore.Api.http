@@ -26,3 +26,9 @@ GET {{Api_HostAddress}}/api/catalog/search?searchTerm=dune&maxResults=5
 
 ### Search with an empty term, expect 400
 GET {{Api_HostAddress}}/api/catalog/search?searchTerm=%20&maxResults=5
+
+### Get one book
+GET {{Api_HostAddress}}/api/books/PASTE-DUNE-ID-HERE
+
+### Get a missing book, expect 404
+GET {{Api_HostAddress}}/api/books/00000000-0000-0000-0000-000000000000

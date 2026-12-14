@@ -1,6 +1,7 @@
 using BookStore.Application.Features.Books.GetBooks;
 using BookStore.Application.Messaging;
 using BookStore.Application.Features.Books.AddBook;
+using BookStore.Application.Features.Books.GetBookById;
 
 namespace BookStore.Api.Endpoints;
 
@@ -14,6 +15,11 @@ public static class BooksEndpoints
                 TypedResults.Ok(await sender.Send(query, ct)))
             .WithName("GetBooks")
             .WithSummary("List store books with genre filter, paging and sorting.");
+
+        books.MapGet("/{id:guid}", async (Guid id, ISender sender, CancellationToken ct) =>
+            TypedResults.Ok(await sender.Send(new GetBookByIdQuery(id), ct)))
+        .WithName("GetBookById")
+        .WithSummary("Get one store book by id.");
 
         books.MapPost("/", async (AddBookCommand command, ISender sender, CancellationToken ct) =>
         {
