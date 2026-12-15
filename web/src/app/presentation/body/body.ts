@@ -1,24 +1,33 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
 import { BookStore } from '../../application/book-store';
 import { Book } from '../../domain/book';
 import { GENRES, Genre } from '../../domain/genre';
 import { AddBook } from '../add-book/add-book';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
+import { TableLazyLoadEvent, TableModule } from 'primeng/table';
+import { SortField } from '../../domain/paged-result';
 
 @Component({
   selector: 'app-body',
-  imports: [CurrencyPipe, AddBook, ButtonModule, InputTextModule],
+  imports: [CurrencyPipe, AddBook, ButtonModule, InputTextModule, TableModule],
   templateUrl: './body.html',
   styleUrl: './body.css',
 })
-export class Body implements OnInit {
+
+export class Body {
   protected readonly store = inject(BookStore);
   protected readonly genres = GENRES;
   protected readonly editing = signal<Book | null>(null);
-  ngOnInit(): void {
-    void this.store.loadBooks();
+  protected readonly first = computed(() => (this.store.query().page - 1) * this.store.query().pageSize);
+
+   onLazyLoad(event: TableLazyLoadEvent): void {
+    const pageSize = event.rows ?? 10;
+    const page = Math.floor((event.first ?? 0) / pageSize) + 1;
+    const sortBy = (typeof event.sortField === 'string' ? event.sortField : 'title') as SortField;
+    const sortDir = event.sortOrder === -1 ? 'desc' : 'asc';
+    this.store.setQuery({ page, pageSize, sortBy, sortDir });
   }
 
   startEdit(book: Book): void {

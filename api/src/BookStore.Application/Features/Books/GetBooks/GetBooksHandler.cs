@@ -32,7 +32,7 @@ internal sealed class GetBooksHandler(IBookStoreDbContext db) : IRequestHandler<
 
     private static IOrderedQueryable<Book> Sort(IQueryable<Book> books, GetBooksQuery query)
     {
-        var desc = query.SortDir == SortDirection.Desc;
+        var desc = query.SortDir.Equals("desc", StringComparison.OrdinalIgnoreCase);
 
         return query.SortBy.ToLowerInvariant() switch
         {

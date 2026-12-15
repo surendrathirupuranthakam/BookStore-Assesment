@@ -5,27 +5,23 @@ import { Book, BookUpdate, NewBook } from '../domain/book';
 import { BookRepository } from '../domain/book-repository';
 import { Genre } from '../domain/genre';
 import { toError } from './api-error';
-
-
-interface PagedResponse<T> {
-  items: T[];
-  page: number;
-  pageSize: number;
-  totalCount: number;
-}
+import { BookQuery, PagedResult } from '../domain/paged-result';
 
 @Injectable()
 export class HttpBookRepository extends BookRepository {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = '/api/books';
 
-  async list(genre: Genre | null): Promise<Book[]> {
-    let params = new HttpParams();
-    if (genre) {
-      params = params.set('genre', genre);
+  async list(query: BookQuery): Promise<PagedResult<Book>> {
+    let params = new HttpParams()
+      .set('page', query.page)
+      .set('pageSize', query.pageSize)
+      .set('sortBy', query.sortBy)
+      .set('sortDir', query.sortDir);
+    if (query.genre) {
+      params = params.set('genre', query.genre);
     }
-    const response = await firstValueFrom(this.http.get<PagedResponse<Book>>(this.baseUrl, { params }));
-    return response.items;
+    return firstValueFrom(this.http.get<PagedResult<Book>>(this.baseUrl, { params }));
   }
 
   async add(book: NewBook): Promise<Book> {

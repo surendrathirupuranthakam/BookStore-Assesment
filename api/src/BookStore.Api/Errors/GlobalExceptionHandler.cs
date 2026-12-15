@@ -28,7 +28,11 @@ internal sealed class GlobalExceptionHandler(
         {
             status = StatusCodes.Status404NotFound;
         }
-        
+        else if (exception is BadHttpRequestException badRequest)
+        {
+            status = badRequest.StatusCode;
+        }
+
         if (status == StatusCodes.Status500InternalServerError)
         {
             logger.LogError(exception, "Unhandled exception for {Method} {Path}", context.Request.Method, context.Request.Path);

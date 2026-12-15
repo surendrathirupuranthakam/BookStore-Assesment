@@ -1,7 +1,8 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { Book, BookUpdate, NewBook } from '../domain/book';
 import { BookRepository } from '../domain/book-repository';
 import { Genre } from '../domain/genre';
+import { BookQuery } from '../domain/paged-result';
 
 @Injectable({ providedIn: 'root' })
 export class BookStore {
@@ -22,11 +23,19 @@ export class BookStore {
   readonly loading = this._loading.asReadonly();
   readonly error = this._error.asReadonly();
 
+  private readonly _query = signal<BookQuery>({ genre: null, page: 1, pageSize: 10, sortBy: 'title', sortDir: 'asc' });
+  private readonly _totalCount = signal(0);
+
+  readonly query = this._query.asReadonly();
+  readonly totalCount = this._totalCount.asReadonly();
+
   async loadBooks(): Promise<void> {
     this._loading.set(true);
     this._error.set(null);
     try {
-      this._books.set(await this.repository.list(this._selectedGenre()));
+      const result = await this.repository.list(this._query());
+      this._books.set(result.items);
+      this._totalCount.set(result.totalCount);
     } catch {
       this._error.set('Could not load books. Is the API running?');
     } finally {
@@ -75,7 +84,11 @@ export class BookStore {
   }
 
   setGenre(genre: Genre | null): void {
-    this._selectedGenre.set(genre);
+    this.setQuery({ genre, page: 1 });
+  }
+
+  setQuery(changes: Partial<BookQuery>): void {
+    this._query.update((q) => ({ ...q, ...changes }));
     void this.loadBooks();
   }
 } 

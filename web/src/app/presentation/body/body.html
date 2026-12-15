@@ -5,72 +5,84 @@
     <p class="text-red-700">{{ store.saveError() }}</p>
   }
 
-  @if (store.loading()) {
-    <p class="text-gray-500">Loading books…</p>
-  } @else if (store.error()) {
+  @if (store.error()) {
     <p class="text-red-700">{{ store.error() }}</p>
     <p-button label="Retry" size="small" severity="secondary" (onClick)="store.loadBooks()" />
-  } @else if (store.books().length === 0) {
-    <p class="text-gray-500">No books yet. Add one to get started.</p>
-  } @else {
-    <table class="w-full border-collapse text-sm">
-      <thead>
-        <tr class="border-b text-left">
-          <th class="p-2">Cover</th>
-          <th class="p-2">Title</th>
-          <th class="p-2">Author</th>
-          <th class="p-2">Year</th>
-          <th class="p-2">Genre</th>
-          <th class="p-2">Price</th>
-          <th class="p-2">Stock</th>
-          <th class="p-2">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (book of store.books(); track book.id) {
-          <tr class="border-b">
-            <td class="p-2">
-              @if (book.coverUrl) {
-                <img [src]="book.coverUrl" [alt]="book.title" width="40" />
-              }
-            </td>
-            <td class="p-2">{{ book.title }}</td>
-            <td class="p-2">{{ book.author }}</td>
-            <td class="p-2">{{ book.publishedYear }}</td>
-
-            @if (editing()?.id === book.id) {
-              <td class="p-2">
-                <select #genre pInputText>
-                  @for (g of genres; track g) {
-                    <option [value]="g" [selected]="g === book.genre">{{ g }}</option>
-                  }
-                </select>
-              </td>
-              <td class="p-2"><input #price pInputText type="number" min="0" step="0.01" class="w-24" [value]="book.price" /></td>
-              <td class="p-2"><input #stock pInputText type="number" min="0" step="1" class="w-20" [value]="book.stock" /></td>
-              <td class="p-2">
-                <div class="flex items-center gap-2">
-                  <p-button label="Save" size="small" (onClick)="saveEdit(book, genre.value, price.value, stock.value)" [disabled]="store.saving()" />
-                  <p-button label="Cancel" size="small" severity="secondary" (onClick)="cancelEdit()" />
-                  @if (store.saveError()) {
-                    <span class="text-red-700">{{ store.saveError() }}</span>
-                  }
-                </div>
-              </td>
-            } @else {
-              <td class="p-2">{{ book.genre }}</td>
-              <td class="p-2">{{ book.price | currency }}</td>
-              <td class="p-2">{{ book.stock }}</td>
-              <td class="p-2">
-                <div class="flex gap-2">
-                  <p-button label="Edit" size="small" severity="secondary" (onClick)="startEdit(book)" />
-                  <p-button label="Delete" size="small" severity="danger" (onClick)="remove(book)" />
-                </div>
-              </td>
-            }
-          </tr>
-        }
-      </tbody>
-    </table>
   }
+
+  <p-table
+    [value]="store.books()"
+    [lazy]="true"
+    (onLazyLoad)="onLazyLoad($event)"
+    [loading]="store.loading()"
+    [paginator]="true"
+    [rows]="store.query().pageSize"
+    [first]="first()"
+    [totalRecords]="store.totalCount()"
+    [rowsPerPageOptions]="[5, 10, 20]"
+    sortField="title"
+    [sortOrder]="1"
+    dataKey="id"
+    size="small">
+    <ng-template #header>
+      <tr>
+        <th>Cover</th>
+        <th pSortableColumn="title">Title <p-sortIcon field="title" /></th>
+        <th pSortableColumn="author">Author <p-sortIcon field="author" /></th>
+        <th>Year</th>
+        <th>Genre</th>
+        <th pSortableColumn="price">Price <p-sortIcon field="price" /></th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-book>
+      <tr>
+        <td>
+          @if (book.coverUrl) {
+            <img [src]="book.coverUrl" [alt]="book.title" width="40" />
+          }
+        </td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.publishedYear }}</td>
+
+        @if (editing()?.id === book.id) {
+          <td>
+            <select #genre pInputText>
+              @for (g of genres; track g) {
+                <option [value]="g" [selected]="g === book.genre">{{ g }}</option>
+              }
+            </select>
+          </td>
+          <td><input #price pInputText type="number" min="0" step="0.01" class="w-24" [value]="book.price" /></td>
+          <td><input #stock pInputText type="number" min="0" step="1" class="w-20" [value]="book.stock" /></td>
+          <td>
+            <div class="flex items-center gap-2">
+              <p-button label="Save" size="small" (onClick)="saveEdit(book, genre.value, price.value, stock.value)" [disabled]="store.saving()" />
+              <p-button label="Cancel" size="small" severity="secondary" (onClick)="cancelEdit()" />
+              @if (store.saveError()) {
+                <span class="text-red-700">{{ store.saveError() }}</span>
+              }
+            </div>
+          </td>
+        } @else {
+          <td>{{ book.genre }}</td>
+          <td>{{ book.price | currency }}</td>
+          <td>{{ book.stock }}</td>
+          <td>
+            <div class="flex gap-2">
+              <p-button label="Edit" size="small" severity="secondary" (onClick)="startEdit(book)" />
+              <p-button label="Delete" size="small" severity="danger" (onClick)="remove(book)" />
+            </div>
+          </td>
+        }
+      </tr>
+    </ng-template>
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="8" class="text-center text-gray-500">No books yet. Add one to get started.</td>
+      </tr>
+    </ng-template>
+  </p-table>
 </main>

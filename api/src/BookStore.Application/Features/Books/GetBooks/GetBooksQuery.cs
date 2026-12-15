@@ -14,6 +14,6 @@ public sealed record GetBooksQuery(
     int Page = 1,
     int PageSize = 10,
     string SortBy = "title",
-    SortDirection SortDir = SortDirection.Asc) : IRequest<PagedResult<BookDto>>;
+    string SortDir = "asc") : IRequest<PagedResult<BookDto>>;
 
 public sealed record PagedResult<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount);
